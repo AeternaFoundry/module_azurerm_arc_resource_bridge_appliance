@@ -80,10 +80,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.arc_resource_bridge_appliances : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.arc_resource_bridge_appliances : (
         contains(["AKSEdge"], v.distro)
       )
     ])
-    error_message = "must be one of: AKSEdge"
+    error_message = "must be one of: \"AKSEdge\""
   }
   validation {
     condition = alltrue([
@@ -91,7 +99,7 @@ EOT
         contains(["SystemAssigned"], v.identity.type)
       )
     ])
-    error_message = "must be one of: SystemAssigned"
+    error_message = "must be one of: \"SystemAssigned\""
   }
   validation {
     condition = alltrue([
@@ -99,7 +107,7 @@ EOT
         contains(["HCI", "SCVMM", "VMWare"], v.infrastructure_provider)
       )
     ])
-    error_message = "must be one of: HCI, SCVMM, VMWare"
+    error_message = "must be one of: \"HCI\", \"SCVMM\", \"VMWare\""
   }
   validation {
     condition = alltrue([
@@ -109,6 +117,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
